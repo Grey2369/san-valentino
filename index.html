@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>San Valentino 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* CUORI */
+        .heart {
+            position: absolute;
+            color: rgba(255, 0, 100, 0.6);
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+
+        /* CONTENITORE MOBILE */
+        .wrapper {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card {
+            background: white;
+            width: 100%;
+            padding: 25px 15px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .card img {
+            width: 120px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #b30059;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+        }
+
+        button {
+            font-size: 1.1rem;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 8px;
+        }
+
+        #yes {
+            background-color: #ff3366;
+            color: white;
+        }
+
+        #no {
+            background-color: white;
+            color: #ff3366;
+            position: absolute;
+        }
+
+        .message {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            color: #ff3366;
+            display: none;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CUORI -->
+    <script>
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDelay = Math.random() * 6 + "s";
+            heart.style.fontSize = 16 + Math.random() * 16 + "px";
+            document.body.appendChild(heart);
+        }
+    </script>
+
+    <div class="wrapper">
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="Gattino innamorato">
+
+            <h1>Vuoi essere il mio valentino? 💘</h1>
+
+            <button id="yes">Sì</button>
+            <button id="no">No</button>
+
+            <div class="message" id="message">
+                💖 Lo sapevo dicessi di sì 💖
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const yesButton = document.getElementById("yes");
+        const noButton = document.getElementById("no");
+        const message = document.getElementById("message");
+
+        function moveNoButton() {
+            const padding = 10;
+            const maxX = window.innerWidth - noButton.offsetWidth - padding;
+            const maxY = window.innerHeight - noButton.offsetHeight - padding;
+
+            const x = Math.random() * maxX + padding;
+            const y = Math.random() * maxY + padding;
+
+            noButton.style.left = x + "px";
+            noButton.style.top = y + "px";
+        }
+
+        // Solo mobile: tocco
+        noButton.addEventListener("touchstart", (e) => {
+            e.preventDefault(); // evita il click
+            moveNoButton();
+        });
+
+        yesButton.addEventListener("click", () => {
+            message.style.display = "block";
+            noButton.style.display = "none";
+            yesButton.style.display = "none";
+        });
+    </script>
+
+</body>
+</html>
